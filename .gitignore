@@ -1,0 +1,27 @@
+.DS_Store
+._*
+.Spotlight-V100/
+.Trashes/
+__pycache__/
+*.pyc
+/_site/
+/files.json
+.obsidian/
+.trash/
+.vscode/
+.idea/
+*.code-workspace
+*.log
+
+# Local settings, credentials and exported learning history
+.env
+.env.*
+!.env.example
+.netrc
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+日语刷词-*.json
+japanese-backup*.json
