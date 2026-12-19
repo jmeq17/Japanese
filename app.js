@@ -196,7 +196,7 @@ function empty(title,text,actions) {
   $('emptyTitle').textContent=title;$('emptyText').textContent=text;
   $('emptyBtns').replaceChildren(...actions);
 }
-function showCard(play=false) {
+function showCard(playListeningPrompt=false) {
   stop();
   const w=current(), n=round.ids.length;
   $('wrong').checked=state.filter==='wrong';
@@ -247,12 +247,13 @@ function showCard(play=false) {
   $('translation').lang=cn?'ja':'zh-CN';
   $('translation').textContent=shown?(cn?w.jp:w.cn):'';
   $('notes').textContent=shown?[w.hint,w.note].filter(Boolean).join('\n'):'';
-  if (play && (listen || state.auto && !cn)) speak(w,true);
+  // Listening prompts play independently of the automatic answer replay.
+  if (playListeningPrompt && listen && !shown) speak(w,true);
 }
 function reveal() {
   if (shown||!current()) return;
   shown=true;showCard();
-  if (state.auto&&round.dir==='cn') speak(current(),true);
+  if (state.auto) speak(current(),true);
 }
 
 // Audio is optional. Always speak a single kana form, not the whole note or a Chinese prompt.
@@ -414,7 +415,7 @@ function navigate() {
     if(a.hash==='#'+currentView) a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   document.querySelectorAll('.page').forEach(el=>el.hidden=el.id!==currentView);
-  if(currentView==='practice') showCard(state.auto||round.dir==='listen');
+  if(currentView==='practice') showCard(true);
   if(currentView==='library') library();
   if(currentView==='review') review();
   if(currentView==='stats') stats();
@@ -487,7 +488,6 @@ $('speakWord').onclick=$('listen').onclick=()=>speak(current());
 $('autoSpeak').onchange=e=>{
   state.auto=e.target.checked;save();
   if (!state.auto)stop();
-  else if(round.dir!=='cn'||shown) speak(current());
 };
 $('speechRate').onchange=e=>{stop();state.rate=Number(e.target.value);save();};
 $('shuffle').onclick=()=>{
